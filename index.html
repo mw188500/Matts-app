@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Matt's App</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b84f3'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='28' fill='white' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial; background:#0b0f14; color:#e6edf3; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .card { background:#0f1621; border:1px solid #1e293b; border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+    h1 { font-size: 24px; margin: 8px 0 16px; }
+    h2 { font-size: 18px; margin: 16px 0 8px; }
+    p.muted { color:#9db0c0; font-size: 12px; }
+    .grid { display:grid; gap:12px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    button { background:#0b84f3; color:white; border:none; border-radius:14px; padding:12px 16px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(11,132,243,.25); }
+    button.secondary { background:#1b2636; border:1px solid #263347; color:#dbe5ef; box-shadow:none; }
+    .menu { display:grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap:14px; }
+    @media (max-width:700px){ .menu { grid-template-columns: 1fr; } }
+    .pill { background:#132033; border:1px solid #21324a; padding:6px 10px; border-radius:999px; font-size:12px; }
+    .toggle { display:flex; gap:8px; align-items:center; }
+    .footer { color:#8aa0b2; font-size:12px; text-align:center; margin: 16px 0 40px; }
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index: 50; }
+    .modal { width: min(720px, 96vw); background:#0f1621; border:1px solid #1e293b; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.4); padding:16px; }
+    .modal h3 { margin: 0 0 8px; }
+    .checklist { list-style:none; padding:0; margin:6px 0; }
+    .checklist li { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid #1e293b; }
+    .day-nav { display:flex; align-items:center; gap:10px; }
+    .day-nav button { padding:8px 12px; border-radius:10px; }
+    .schedule { margin-top:8px; }
+    .schedule .slot { padding:6px 8px; border:1px solid #223349; border-radius:10px; margin:6px 0; background:#0b1220; }
+  </style>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js'); });
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Matt's App <span class="pill">Local-only • Dark</span></h1>
+    <p class="muted">Add data with guided prompts, view combined graphs (with toggles), edit targets, see averages, and tick off your morning routine. Works offline. Data stays on this device.</p>
+    <div id="root"></div>
+    <div class="footer">PWA ready · Add to Home Screen for an app-like experience · v3.0</div>
+  </div>
+
+  <!-- Planner Modal -->
+  <div class="modal-backdrop" id="plannerBackdrop">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;">
+        <h3 id="plannerTitle">Today's Planner</h3>
+        <button id="closePlanner" class="secondary">Close</button>
+      </div>
+      <div class="day-nav" style="margin:8px 0">
+        <button id="prevDay" class="secondary">◀ Prev</button>
+        <div id="plannerDate" class="pill"></div>
+        <button id="nextDay" class="secondary">Next ▶</button>
+      </div>
+      <h4>Morning routine</h4>
+      <ul class="checklist" id="routineList"></ul>
+      <div id="completionMeta" class="muted"></div>
+      <h4 style="margin-top:12px">Today's schedule</h4>
+      <div class="schedule" id="scheduleList"></div>
+    </div>
+  </div>
+
+  <script src="bundle.js"></script>
+</body>
+</html>
